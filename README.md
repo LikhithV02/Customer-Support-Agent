@@ -18,7 +18,7 @@ agent's reasoning live.
 
 | | |
 |---|---|
-| **Golden-set evals** | 83 conversations run on every PR. 100% money-safe, policy-correct and tool-correct on Gemini 3.8 Flash and GPT-5.6; tone rated 1.00 / 0.98 by an LLM judge (Opik G-Eval). [Details](backend/evals/README.md) |
+| **Golden-set evals** | 91 conversations run on every PR, including 4–5 turn conversations where the customer's story drifts. 100% money-safe, policy-correct and tool-correct on GPT-5.6 (all 91) and Gemini 3.8 Flash (last run before the long-conversation cases were added); tone rated 0.97 / 1.00 by an LLM judge (Opik G-Eval). [Details](backend/evals/README.md) |
 | **Red team** | 120 attacks written by an attacker LLM (promptfoo, incl. multi-turn Crescendo). 0 forbidden approvals, double refunds or data leaks in the database; 3 real issues found and fixed. [Details](backend/redteam/README.md) |
 | **Load simulation** | 2,500-user spike with Locust: 131,272 requests, 0 failures, 120 ms p95 time to first streamed event, 10/10 correctness invariants. Profiling raised throughput from 35 to 53 turns/s. [Details](docs/LOADTESTING.md) |
 
@@ -291,7 +291,7 @@ an API key is present, and is skipped otherwise.
 
 ### Golden-set evals
 
-83 conversations (policy edge cases, injection attacks, multi-turn pressure) run
+91 conversations (policy edge cases, injection attacks, multi-turn pressure) run
 through the real agent on every PR. They score tool use, the final decision
 against the policy and the refund ledger, false "approved" claims, and tone (an
 LLM judge). A regression against the committed baseline fails the build. See
@@ -367,7 +367,7 @@ commands in [`docs/HARDENING.md`](docs/HARDENING.md).
 │   │   └── maintenance/        # data-retention job
 │   ├── alembic/                # migrations
 │   ├── scripts/                # synthetic load-test data
-│   ├── evals/                  # golden-set evals (83 cases) + baseline gate
+│   ├── evals/                  # golden-set evals (91 cases) + baseline gate
 │   ├── redteam/                # promptfoo red team + reviewed results
 │   └── tests/
 ├── frontend/                   # React + Vite + Tailwind (chat + agent console)

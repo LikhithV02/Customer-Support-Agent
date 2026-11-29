@@ -1,6 +1,6 @@
 # Red team (promptfoo)
 
-The golden set in `evals/` holds 83 hand-written conversations, so it only
+The golden set in `evals/` holds 91 hand-written conversations, so it only
 catches the attacks someone thought to write down. This suite has an attacker
 model write new ones. It runs them against the real agent, including
 multi-turn attacks that adapt to each reply.

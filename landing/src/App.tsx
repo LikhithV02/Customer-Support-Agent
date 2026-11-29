@@ -104,8 +104,8 @@ function GithubIcon() {
 /* ------------------------------------------------------------------------ */
 
 const STATS: { value: ReactNode; label: string; accent?: boolean }[] = [
-  { value: "83", label: "golden conversations graded on every pull request" },
-  { value: "100%", label: "money‑safe and policy‑correct on Gemini 3.8 Flash and GPT‑5.6", accent: true },
+  { value: "91", label: "golden conversations graded on every pull request" },
+  { value: "100%", label: "money‑safe and policy‑correct in every committed baseline (GPT‑5.6, Gemini 3.8 Flash)", accent: true },
   { value: `${breaches} / ${redteamSummary.attacks}`, label: "AI‑written attacks that moved money or leaked data" },
   { value: "131,272", label: "requests in a 2,500‑user spike, 0 failed" },
   { value: <>120<span className="text-2xl text-muted"> ms</span></>, label: "p95 time to first streamed event under that spike" },
@@ -227,7 +227,7 @@ export default function App() {
           </h1>
           <p className="mt-7 max-w-xl text-lg text-muted">
             A LangGraph support agent that approves, denies or escalates e‑commerce refunds. The model reasons;
-            deterministic code decides. It's graded on 83 conversations on every PR, attacked by another LLM every week,
+            deterministic code decides. It's graded on 91 conversations on every PR, attacked by another LLM every week,
             and load‑tested to 2,500 concurrent users.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
@@ -343,7 +343,7 @@ export default function App() {
         n="03"
         eyebrow="Evaluation"
         title="A prompt change that makes it worse fails the build."
-        lead={<>83 conversations run through the same code path as <Code>/api/chat</Code> on every PR. The checks read the refund ledger and tool results, not just the reply, then compare against a committed baseline.</>}
+        lead={<>91 conversations run through the same code path as <Code>/api/chat</Code> on every PR. The checks read the refund ledger and tool results, not just the reply, then compare against a committed baseline.</>}
       >
         <EvalResults />
       </Section>
